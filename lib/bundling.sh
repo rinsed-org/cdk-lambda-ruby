@@ -10,7 +10,9 @@ export BUNDLE_PATH=vendor/bundle
 export BUNDLE_RETRY=3
 
 if test -f Gemfile; then
+  echo "Gemfile detected. Running bundle install."
   exec bundle install
 else
+  echo "No Gemfile deteteced. Removing and vendor/bundle directory."
   exec rm -rf vendor/bundle
 fi
